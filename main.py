@@ -1,4 +1,8 @@
+"""Entry program: writes the one-line recipe to /output/entry.txt."""
+
 from pathlib import Path
+
+OUTPUT = Path("/output/entry.txt")
 
 ENTRY = (
     "Mayo two sourdough slices, sandwich 60g grated aged cheddar and 40g "
@@ -8,9 +12,8 @@ ENTRY = (
 
 
 def main() -> None:
-    out = Path("/output/entry.txt")
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(ENTRY, encoding="utf-8")
+    OUTPUT.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT.write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
